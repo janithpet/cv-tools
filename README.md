@@ -323,7 +323,7 @@ opam install core core_unix yojson
 | [Node.js](https://nodejs.org/) | `≥ 22.12.0` | JavaScript runtime |
 | [npm](https://www.npmjs.com/) | bundled with Node.js | Package manager |
 
-Install Node dependencies once from the `examples/web/` directory:
+Install [Node dependencies](https://github.com/janithpet/cv-tools/blob/main/examples/web/package.json) once from the `examples/web/` directory:
 
 ```bash
 cd examples/web && npm install
@@ -368,9 +368,6 @@ dune test test/integration
 ```
 
 ### Force a full re-run
-
-> [!TIP]
-> Dune caches passing test results and skips them on subsequent runs. Clean the cache first to force every test to execute:
 
 ```bash
 dune clean && dune test
