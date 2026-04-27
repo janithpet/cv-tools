@@ -136,21 +136,24 @@ The CLI takes a **directory of JSON files** as input and writes translated files
 
 String fields in your JSON files support a lightweight DSL.
 
-- Commands open with `$` and close with `%<type>`.
+- Commands open with `$<type>` and close with `%<type>`.
 
 - Commands that contain two parts (`url`, `reference`) separate each part with a `-` command; end the first part with `%-` and the second part with `%`, followed by `%<type>` to end the base command.
 
 - Commands that contain an arbitrary number of parts (`list`) similarly separate each part with `-` and always end each part (including the final part) with `%-`.
 
-| Feature | Syntax | LaTeX output | Web output |
-| :--- | :--- | :--- | :--- |
-| **Highlight** | `$hText%h` | `\cvtoolshighlight{text}` | `<span class='cv-tools-highlight'>text</span>` |
-| **List** | `$l-item 1%--item 2%-%l` | `\begin{cvtoolslist}\item{item 1}\item{item 2}\end{cvtoolslist}` | `<ul class='cv-tools-list'><li>Item 1</li><li>Item 2</li></ul>` |
-| **URL** | `$u-https://url%-label%-u` | `\cvtoolslink{url}{label}` | `<a class='cv-tools-link' href='url'>label</a>` |
-| **Reference** | `$r-section_id%-Label%%r` | `\hyperref[sec:section_id]{Label}` | `<a class='cv-tools-link' href='section_id'>Label</a>` |
-| **Escaping** | `\$`, `\%`, `\\` | literal `$`, `\%`, `\`. `%` | literal `$`, `%`, `\` |
+| Feature | Command | Syntax | LaTeX output | Web output |
+| :--- | :--- | :--- | :--- | :--- |
+| **Highlight** | `h` | `$hText%h` | `\cvtoolshighlight{text}` | `<span class='cv-tools-highlight'>text</span>` |
+| **List** | `l` |  `$l-item 1%--item 2%-%l` | `\begin{cvtoolslist}\item{item 1}\item{item 2}\end{cvtoolslist}` | `<ul class='cv-tools-list'><li>Item 1</li><li>Item 2</li></ul>` |
+| **URL** | `u` |  `$u-https://url%-label%-u` | `\cvtoolslink{url}{label}` | `<a class='cv-tools-link' href='url'>label</a>` |
+| **Reference** | `r` |  `$r-section_id%-Label%%r` | `\hyperref[sec:section_id]{Label}` | `<a class='cv-tools-link' href='section_id'>Label</a>` |
+| **Escaping** | NA |  `\$`, `\%`, `\\` | literal `$`, `\%`, `\`. `%` | literal `$`, `%`, `\` |
 
-Use **Highlight** to draw attention to key terms and **Reference** to cross-link sections within the same CV (e.g. linking an Experience entry to the Publications section).
+> [!TIP]
+> - Use **Highlight** to draw attention to key terms.
+> - Use **Reference** to cross-link sections within the same CV (e.g. linking an Experience entry to the Publications section).
+> - Use **Url** to link to external websites.
 
 
 ## `JSON` Input Format
@@ -181,7 +184,7 @@ Use **Highlight** to draw attention to key terms and **Reference** to cross-link
 Every string field marked **DSL supported** is fully parsed by the DSL engine, so you can embed highlights, links, and lists anywhere — including in dates, locations, and skill tags.
 
 > [!WARNING]
-> In some cases (e.g., using a `list` command in a `title`) might produce unexpected outcomes!
+> `cv-tools` does not check for the sensibility of where the DSL is used. Some cases (e.g., using a `list` command in a `title`) might produce unexpected outcomes!
 
 ### Example
 
