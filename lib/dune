@@ -1,0 +1,6 @@
+(library
+ (name cv_tools)
+ (modules config entry section tokens descriptions output)
+ (libraries core base yojson core_unix.command_unix ppx_let)
+ (preprocess
+  (pps ppx_let)))

@@ -1,0 +1,8 @@
+(library
+ (name test_unit)
+ (modules test_descriptions test_entry test_output test_tokens test_section)
+ (libraries cv_tools core base yojson core_unix unix)
+ (inline_tests
+  (flags -verbose))
+ (preprocess
+  (pps ppx_jane ppx_inline_test)))

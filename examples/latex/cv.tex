@@ -1,0 +1,38 @@
+%   Copyright (c) 2026 Janith Petangoda
+%   Distributed under the MIT License (See LICENSE file at the root)
+
+\documentclass[]{cv}
+
+\usepackage{fontawesome5}
+\usepackage{fontspec}
+
+% ── Personal details ────────────────────────────────────────────────────────
+\newcommand{\cvName}{Your Name}
+\newcommand{\cvWebsiteURL}{<your personal website>}
+\newcommand{\cvWebsiteLabel}{<your website label>}
+\newcommand{\cvEmail}{your email}
+\newcommand{\cvGithub}{https://github.com}
+\newcommand{\cvLocation}{City, Country}
+% ────────────────────────────────────────────────────────────────────────────
+
+\setlength{\headheight}{3.5\baselineskip}%
+
+\begin{document}
+
+\begin{center}
+	\color{accent}
+	\LARGE\textbf{\cvName}
+	\vspace{-0.2em}
+\end{center}
+\hfill
+\cvtoolsmakefield{\faFingerprint}{\href{\cvWebsiteURL}{\texttt{\cvWebsiteLabel}}}\hfill
+\cvtoolsmakefield{\faEnvelope}{\href{mailto:\cvEmail}{\texttt{\cvEmail}}}\hfill
+\cvtoolsmakefield{\faGithub}{\href{https://github.com/\cvGithub}{\texttt{\cvGithub}}}\hfill
+\cvtoolsmakefield{\faMapMarker}{\cvLocation}\hfill
+\vspace{0.2em}
+
+
+\input{experience}
+\input{education}
+\input{projects}
+\end{document}

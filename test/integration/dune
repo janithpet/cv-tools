@@ -1,0 +1,6 @@
+(cram
+ (deps
+  ../../bin/main.exe
+  examples/education.json
+  examples/experience.json
+  examples/projects.json))

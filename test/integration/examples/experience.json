@@ -1,0 +1,37 @@
+{
+    "symbol": "faHashtag",
+    "title": "Professional Experience",
+    "id": "experience",
+    "items": [
+        {
+            "location": "Berlin, DE",
+            "start_date": "Mar 2022",
+            "end_date": "present",
+            "title": "Senior Software Engineer",
+            "subtitle": "$u-https://example-corp.dev%-Example Corp%%u",
+            "skills": [
+                "Rust",
+                "Python",
+                "Distributed Systems",
+                "gRPC",
+                "Kubernetes",
+                "Git"
+            ],
+            "description": "$l-Designed and implemented a $hdistributed ingestion pipeline%h processing over 1M events per second.%--Led a team of 4 engineers; established code review and on-call practices.%--Reduced infrastructure cost by $h40\\%%h through query optimisation and caching.%-%l"
+        },
+        {
+            "location": "Amsterdam, NL",
+            "start_date": "Jun 2019",
+            "end_date": "Feb 2022",
+            "title": "Software Engineer",
+            "subtitle": "$u-https://open-source-lab.io%-Open Source Lab%%u",
+            "skills": [
+                "OCaml",
+                "C",
+                "Compilers",
+                "Git"
+            ],
+            "description": "$l-Contributed to the design of a $htype-safe%h DSL for describing hardware circuits.%--Wrote $u-https://open-source-lab.io/docs%-documentation%%u and tutorials for new contributors.%-%l"
+        }
+    ]
+}

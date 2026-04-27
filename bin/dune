@@ -1,0 +1,6 @@
+(executable
+ (public_name cv_tools)
+ (name main)
+ (libraries cv_tools core core_unix.command_unix core_unix.filename_unix)
+ (preprocess
+  (pps ppx_jane)))

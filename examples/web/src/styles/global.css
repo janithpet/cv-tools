@@ -1,0 +1,53 @@
+/*
+   Copyright (c) 2026 Janith Petangoda
+   Distributed under the MIT License (See LICENSE file at the root)
+*/
+
+@import "tailwindcss";
+
+@theme {
+    --color-pink: #F33A6A;
+    --font-monospace: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+    --text-pink: #F33A6A;
+    --text-black: #1A1A1B;
+    --text-white: #FFFDEA;
+    --text-orange: #E06330;
+}
+
+.time-line-container>div:last-child .education__time>.education__line {
+    display: none;
+}
+
+.list-in-entry {
+    list-style: disc;
+    padding-left: 1em;
+}
+
+.linked-action {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    transition: all 0.2s ease;
+    padding-bottom: 1px;
+}
+
+.linked-action:hover {
+    color: var(--text-pink);
+    border-bottom-color: var(--text-pink);
+}
+
+.linked-action::after {
+    font: var(--fa-font-solid);
+    content: '\f35d';
+    height: 0.1;
+    padding-left: 0.3em;
+    font-size: small;
+}
+
+/* Make it so that only spans with class text-pink inherit the color of their parent */
+span.cv-tools-highlight {
+    color: var(--text-pink) !important;
+}

@@ -1,0 +1,36 @@
+{
+    "symbol": "faGraduationCap",
+    "title": "Education",
+    "id": "education",
+    "items": [
+        {
+            "location": "Edinburgh, UK",
+            "start_date": "Sep 2015",
+            "end_date": "Jul 2019",
+            "title": "$u-https://example-university.edu/thesis-123%-PhD in Computer Science: On Verification of Distributed Protocols%%u",
+            "subtitle": "Example University; Supervised by $u-https://example-university.edu/~prof-smith%-Prof. Alice Smith%%u",
+            "skills": [
+                "Formal Methods",
+                "Type Theory",
+                "Coq",
+                "Haskell",
+                "Science Communication"
+            ],
+            "description": "$l-Developed a $hformal verification framework%h for distributed consensus protocols.%--Published 3 papers at POPL and PLDI; see Publications section.%-%l"
+        },
+        {
+            "location": "Manchester, UK",
+            "start_date": "Sep 2012",
+            "end_date": "Jun 2015",
+            "title": "BSc in Mathematics (First Class Honours)",
+            "subtitle": "Northern Technical University",
+            "skills": [
+                "Category Theory",
+                "Topology",
+                "Abstract Algebra",
+                "Linear Algebra"
+            ],
+            "description": "$l-Dissertation on $htopological data analysis%h supervised by Dr. Bob Jones.%-%l"
+        }
+    ]
+}

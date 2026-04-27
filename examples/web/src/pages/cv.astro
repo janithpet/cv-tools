@@ -1,0 +1,28 @@
+---
+// Copyright (c) 2026 Janith Petangoda
+// Distributed under the MIT License (See LICENSE file at the root)
+import Layout from "@layouts/Layout.astro";
+import CVEntryList from "@components/CVEntryList.astro";
+
+import experience from "@cv/experience.json";
+import education from "@cv/education.json";
+import projects from "@cv/projects.json";
+
+const sections = [experience, education, projects];
+---
+
+<Layout title="Janith Petangoda | CV">
+    <main>
+        <div class="cv-content-wrapper mx-auto max-w-6xl">
+            {
+                sections.map((section) => (
+                    <CVEntryList
+                        title={section.title}
+                        id={section.id}
+                        items={section.items}
+                    />
+                ))
+            }
+        </div>
+    </main>
+</Layout>

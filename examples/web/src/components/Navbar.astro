@@ -1,0 +1,11 @@
+---
+// Copyright (c) 2026 Janith Petangoda
+// Distributed under the MIT License (See LICENSE file at the root)
+import { name } from "../config";
+import Button from "@components/ui/Button.astro";
+---
+
+<header data-testid="header" class="my-5 flex items-center justify-between">
+    <Button size="sm" href="/">{name}</Button>
+    <Button size="sm" href="/cv">{"Curriculum Vitae"}</Button>
+</header>

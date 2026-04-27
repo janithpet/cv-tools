@@ -1,0 +1,51 @@
+---
+// Copyright (c) 2026 Janith Petangoda
+// Distributed under the MIT License (See LICENSE file at the root)
+import { name, github, linkedin, website, email } from "../config";
+import GitHub   from "@components/ui/icons/GitHub.astro";
+import LinkedIn from "@components/ui/icons/LinkedIn.astro";
+import Globe    from "@components/ui/icons/Globe.astro";
+import Envelope from "@components/ui/icons/Envelope.astro";
+---
+
+<section
+    data-testid="hero"
+    class="flex h-screen flex-col-reverse items-center justify-center text-center lg:flex-row"
+>
+    <div class="mb-10 flex flex-col items-center lg:mb-0 lg:w-1/2">
+        <h1 class="mb-10 font-monospace text-3xl text-black dark:text-white lg:text-5xl">
+            Hi! I am <span class="text-pink">{name}</span>.
+        </h1>
+        <div class="flex flex-row gap-10 text-black dark:text-white">
+            <a href={github} target="_blank" rel="noopener" aria-label="GitHub"
+                class="hover:text-pink dark:hover:text-pink transition hover:scale-110">
+                <GitHub />
+            </a>
+            <a href={linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"
+                class="hover:text-pink dark:hover:text-pink transition hover:scale-110">
+                <LinkedIn />
+            </a>
+            <a href={website} target="_blank" rel="noopener" aria-label="Website"
+                class="hover:text-pink dark:hover:text-pink transition hover:scale-110">
+                <Globe />
+            </a>
+            <a href={`mailto:${email}`} aria-label="Email"
+                class="hover:text-pink dark:hover:text-pink transition hover:scale-110">
+                <Envelope />
+            </a>
+        </div>
+    </div>
+    <div
+        data-testid="hero-img"
+        class="mb-10 flex w-1/2 items-center justify-center hover:scale-105 transition"
+    >
+        <img
+            src="/me.svg"
+            alt="Profile picture"
+            width="320"
+            height="320"
+            loading="eager"
+            class="h-50 w-50 rounded-full lg:h-80 lg:w-80"
+        />
+    </div>
+</section>

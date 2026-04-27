@@ -1,0 +1,33 @@
+---
+// Copyright (c) 2026 Janith Petangoda
+// Distributed under the MIT License (See LICENSE file at the root)
+const { title, id, items } = Astro.props;
+import TimeLineElement from '@components/ui/TimeLine.astro';
+---
+
+<section
+	data-testid={id}
+	id={id}
+	class="flex flex-col items-start pb-12 lg:mb-0 lg:flex-row first:lg:min-h-0"
+>
+	<div class="lg:sticky lg:top-10 mb-0 flex-none flex-col self-start justify-center lg:mb-0 lg:w-1/4 lg:pr-10">
+		<h2 class="flex text-center font-monospace text-2xl text-pink lg:text-left lg:text-4xl">
+			{title}
+		</h2>
+		<span class="mb-6 ml-2 h-1 w-10 bg-pink"></span>
+	</div>
+	<div class="time-line-container mb-10 flex-1">
+		{
+			items.map((item) => (
+				<TimeLineElement
+					start_date={item.start_date}
+					end_date={item.end_date}
+					title={item.title}
+					subtitle={item.subtitle}
+					description={item.description}
+					skills={item.skills}
+				/>
+			))
+		}
+	</div>
+</section>

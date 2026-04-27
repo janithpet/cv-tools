@@ -1,0 +1,35 @@
+{
+    "symbol": "faRocket",
+    "title": "Notable Projects",
+    "id": "projects",
+    "items": [
+        {
+            "location": "Edinburgh, UK",
+            "start_date": "Jan 2021",
+            "end_date": "present",
+            "title": "$u-https://github.com/example/miniml%-MiniML%%u: A minimal functional language compiler in OCaml",
+            "subtitle": "$u-https://github.com/example/miniml%-Open sourced on GitHub%%u",
+            "skills": [
+                "OCaml",
+                "Compilers",
+                "LLVM",
+                "Git"
+            ],
+            "description": "$l-Implemented a full pipeline: lexer, parser, type checker, and $hLLVM codegen%h.%--Achieved $h95\\% coverage%h through property-based testing with QCheck.%--See the $r-education%-Education section%%r for context on related academic work.%-%l"
+        },
+        {
+            "location": "Berlin, DE",
+            "start_date": "Apr 2023",
+            "end_date": "Dec 2023",
+            "title": "Lightweight Key-Value Store in Rust",
+            "subtitle": "Personal project",
+            "skills": [
+                "Rust",
+                "Distributed Systems",
+                "Raft",
+                "Git"
+            ],
+            "description": "$l-Implemented the $hRaft consensus algorithm%h from scratch for replication.%--Supports snapshotting and log compaction for bounded disk usage.%-%l"
+        }
+    ]
+}
