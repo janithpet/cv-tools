@@ -187,8 +187,8 @@ Make sure to have the following dependencies installed:
 | Dependency | Notes |
 | :--- | :--- |
 | [LuaLaTeX](https://www.luatex.org/) | Used to compile `cv.tex` to PDF; included in most TeX distributions (TeX Live, MiKTeX) |
-| `fontawesome5` | LaTeX package for icons; available via your TeX distribution's package manager |
-| `fontspec` | LaTeX package for font loading (requires LuaLaTeX or XeLaTeX) |
+| [`fontawesome5`](https://ctan.org/pkg/fontawesome5) | LaTeX package for icons; available via your TeX distribution's package manager |
+| [`fontspec`](https://ctan.org/pkg/fontspec) | LaTeX package for font loading (requires LuaLaTeX or XeLaTeX) |
 
 **Before running**, open [`examples/latex/cv.tex`](examples/latex/cv.tex) and fill in the personal detail variables at the top of the file:
 
@@ -214,13 +214,16 @@ This runs two commands in sequence:
 # 1. Translate the JSON sections to .tex files in examples/latex/
 ./_build/default/bin/main.exe -t latex -o ./examples/latex/ ./examples
 
+# 1.1 `cd` into `example/latex`
+cd example/latex
+
 # 2. Compile the main document to PDF
 lualatex cv.tex
 ```
 
 The generated `.tex` section files are `\input`-ed to `cv.tex` and compiled by LuaLaTeX into a PDF using the custom [`cv.cls`](examples/latex/cv.cls) document class.
 
-You can find the generated `pdf` file in `examples/latex/cv.pdf`.
+You can find the generated PDF file in `examples/latex/cv.pdf`.
 
 > [!NOTE]
 > If you run `lualatex` manually rather than via `make eg-latex`, run it from the `examples/latex/` directory.
@@ -268,6 +271,9 @@ This runs two commands in sequence:
 ```bash
 # 1. Translate the JSON sections to web JSON in examples/web/src/cv/
 ./_build/default/bin/main.exe -t web -o ./examples/web/src/cv ./examples/
+
+# 1.1 `cd` into `example/web`
+cd example/web
 
 # 2. Start the Astro development server
 npm run dev
