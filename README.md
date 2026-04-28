@@ -13,8 +13,6 @@ I use `cv-tools` in my [personal website](https://janith.io) along with some Git
 
 ## Table of Contents
 
-- [Features](#features)
-- [Project Structure](#project-structure)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
   - [CLI Reference](#cli-reference)
@@ -24,69 +22,36 @@ I use `cv-tools` in my [personal website](https://janith.io) along with some Git
   - [Web example](#web-example)
   - [LaTeX Integration](#latex-integration)
 - [Development](#development)
+  - [Project Structure](#project-structure)
   - [Prerequisites](#prerequisites)
   - [Build](#build)
   - [Running the Tests](#running-the-tests)
-
-## Features
-
-- 📄 **Structured Data** — Keep CV content completely separate from its presentation.
-- ✍️ **Custom DSL** — A lightweight markup language embedded in JSON strings for highlights, lists, links, and cross-references.
-- 🚀 **Multi-format Export**:
-  - **LaTeX** — Generates `.tex` files compatible with the included [`cv.cls`](https://github.com/janithpet/cv-tools/blob/main/examples/latex/cv.cls), ready to compile to PDF.
-  - **Web JSON** — Expands the DSL into HTML tags for easy consumption by a personal website or portfolio app. See [examples/web](https://github.com/janithpet/cv-tools/tree/main/examples/web) for an example website built using [Astro](https://astro.build).
-- 🔒 **Escape Support** — Full handling of escaped characters (`\$`, `\%`, `\\`) so special DSL characters can appear as literal text.
-
-
-## Project Structure
-
-```
-cv-tools/
-├── bin/                    # CLI entry point (main.ml)
-├── lib/                    # Core parsing and translation library
-├── examples/
-│   ├── education.json      # Sample CV section files (input)
-│   ├── experience.json
-│   ├── projects.json
-│   ├── latex/              # LaTeX example
-│   │   ├── cv.cls          # Custom LaTeX document class
-│   │   ├── cv.tex          # Main LaTeX document (edit personal details here)
-│   │   └── *.tex           # ← generated output (git-ignored)
-│   └── web/                # Astro web example
-│       ├── src/
-│       │   ├── config.ts   # Personal details (edit this)
-│       │   ├── components/ # Astro components
-│       │   ├── layouts/    # Page layout
-│       │   ├── pages/      # index and cv routes
-│       │   └── cv/         # ← generated JSON output (git-ignored)
-│       └── package.json
-└── test/
-    ├── unit/               # Inline unit tests (ppx_inline_test)
-    └── integration/        # Cram integration tests
-```
 
 ---
 
 ## Quick Start
 
-This walks you through generating your first CV output using the example JSON files included in [`examples/`](https://github.com/janithpet/cv-tools/tree/main/examples).
+This walks you through generating a CV output using the example JSON files included in [`examples/`](https://github.com/janithpet/cv-tools/tree/main/examples).
 
 **1. Install OCaml dependencies and build:**
 
+You will need to have installed [`opam`](https://opam.ocaml.org/doc/Install.html) and [`Dune`](https://dune.build/install)
 ```bash
 opam install core core_unix yojson
 make build
 ```
 
+This will build the `cv-tools` executable,, found in `./_build/default/bin/main.exe`. You can copy this to your binaries folder as `cv-tools` to make available to your system globally.
+
 **2. Inspect the example inputs:**
 
-Three sample section files are ready to use as a starting point for your own CV:
+The following three example section files can be used as a starting point:
 
 - [`examples/education.json`](examples/education.json)
 - [`examples/experience.json`](examples/experience.json)
 - [`examples/projects.json`](examples/projects.json)
 
-These demonstrate the full range of DSL features — highlights, lists, links, and references. Copy and adapt them for your own sections.
+These demonstrate the full range of DSL. Copy and adapt them for your own sections.
 
 **3. Generate LaTeX output:**
 
@@ -112,7 +77,7 @@ This writes expanded JSON files (with DSL resolved to HTML) into `output/`. To v
 
 ## CLI Reference
 
-The CLI takes a **directory of JSON files** as input and writes translated files to an output directory.
+`cv-tools` takes a **directory of JSON files** as input and writes translated files to an output directory.
 
 ```bash
 # Export to LaTeX
@@ -158,9 +123,11 @@ String fields in your JSON files support a lightweight DSL.
 
 ## `JSON` Input Format
 
-`cv-tool` expects one JSON file per CV section. The filename (without `.json`) becomes the output filename.
+`cv-tools` expects one JSON file per CV section. The filename (without `.json`) becomes the output filename. E.g., `experience.json` becomes `experience.tex` for the LateX output.
 
 ### Section fields
+
+Each JSON file should contain an object with the following fields: 
 
 | Field | Type | DSL supported | Description |
 | :--- | :--- | :---: | :--- |
@@ -170,6 +137,8 @@ String fields in your JSON files support a lightweight DSL.
 | `items` | array | — | List of entry objects (see below). |
 
 ### Entry fields
+
+Each item in the `items` field should have the following fields. These detail what each CV enty in a section should contain. E.g., under the Experience section, each entry would cover your a particular work place.
 
 | Field | Type | DSL supported | Description |
 | :--- | :--- | :---: | :--- |
@@ -181,10 +150,14 @@ String fields in your JSON files support a lightweight DSL.
 | `skills` | array of strings | Yes | Tags shown as a comma-separated list. Each element is DSL-parsed independently. |
 | `description` | string | Yes | The main body text. Supports the full DSL including lists, highlights, links, and references. |
 
-Every string field marked **DSL supported** is fully parsed by the DSL engine, so you can embed highlights, links, and lists anywhere — including in dates, locations, and skill tags.
+Every string field marked **DSL supported** is parsed by the DSL, so you can embed highlights, links, and lists.
 
 > [!WARNING]
 > `cv-tools` does not check for the sensibility of where the DSL is used. Some cases (e.g., using a `list` command in a `title`) might produce unexpected outcomes!
+
+> [!NOTE]
+> `cv-tools` processes every `.json` file found in the input directory.
+
 
 ### Example
 
@@ -207,14 +180,29 @@ Every string field marked **DSL supported** is fully parsed by the DSL engine, s
 }
 ```
 
-> [!NOTE]
-> Each JSON file represents one **section** of your CV (e.g. `education.json`, `experience.json`). `cv-tools` processes every `.json` file found in the input directory.
-
-
 ## LaTeX example
 
-> [!WARNING]
-> Make sure to have the [required dependencies](#latex-example-required-for-make-eg-latex) for this example installed.
+Make sure to have the following dependencies installed:
+
+| Dependency | Notes |
+| :--- | :--- |
+| [LuaLaTeX](https://www.luatex.org/) | Used to compile `cv.tex` to PDF; included in most TeX distributions (TeX Live, MiKTeX) |
+| `fontawesome5` | LaTeX package for icons; available via your TeX distribution's package manager |
+| `fontspec` | LaTeX package for font loading (requires LuaLaTeX or XeLaTeX) |
+
+**Before running**, open [`examples/latex/cv.tex`](examples/latex/cv.tex) and fill in the personal detail variables at the top of the file:
+
+```latex
+\newcommand{\cvName}{Your Name}
+\newcommand{\cvWebsiteURL}{<your personal website>}
+\newcommand{\cvWebsiteLabel}{<your website label>}
+\newcommand{\cvEmail}{your email}
+\newcommand{\cvGithub}{https://github.com}
+\newcommand{\cvLocation}{City, Country}
+...
+```
+
+The following runs the latex example: 
 
 ```bash
 make eg-latex
@@ -230,19 +218,7 @@ This runs two commands in sequence:
 lualatex cv.tex
 ```
 
-**Before running**, open [`examples/latex/cv.tex`](examples/latex/cv.tex) and fill in the personal detail variables at the top of the file:
-
-```latex
-\newcommand{\cvName}{Your Name}
-\newcommand{\cvWebsiteURL}{<your personal website>}
-\newcommand{\cvWebsiteLabel}{<your website label>}
-\newcommand{\cvEmail}{your email}
-\newcommand{\cvGithub}{https://github.com}
-\newcommand{\cvLocation}{City, Country}
-...
-```
-
-The generated `.tex` section files are `\input`-ed by `cv.tex` and compiled by LuaLaTeX into a PDF using the custom [`cv.cls`](examples/latex/cv.cls) document class.
+The generated `.tex` section files are `\input`-ed to `cv.tex` and compiled by LuaLaTeX into a PDF using the custom [`cv.cls`](examples/latex/cv.cls) document class.
 
 You can find the generated `pdf` file in `examples/latex/cv.pdf`.
 
@@ -252,8 +228,36 @@ You can find the generated `pdf` file in `examples/latex/cv.pdf`.
 
 ## Web example
 
-> [!WARNING]
-> Make sure to have the [required dependencies](#web-example-required-for-make-eg-web) for this example installed.
+Make sure to have the following dependencies installed:
+
+| Dependency | Version | Notes |
+| :--- | :--- | :--- |
+| [Node.js](https://nodejs.org/) | `≥ 22.12.0` | JavaScript runtime |
+| [npm](https://www.npmjs.com/) | bundled with Node.js | Package manager |
+
+
+Install [Node dependencies](https://github.com/janithpet/cv-tools/blob/main/examples/web/package.json) once from the `examples/web/` directory:
+
+```bash
+cd examples/web && npm install
+
+# Return to the project root
+cd ../../ 
+```
+
+**Before running**, open [`examples/web/src/config.ts`](examples/web/src/config.ts) and fill in your details:
+
+```ts
+export const name     = "Your Name";
+export const website  = "<your personal website>";
+export const email    = "<your email>";
+export const github   = "https://github.com";
+export const linkedin = "https://linkedin.com";
+```
+
+To use your own photo, place it at `examples/web/public/me.png` and update the `src` in [`Hero.astro`](examples/web/src/components/Hero.astro) from `/me.svg` to `/me.png`.
+
+The following runs the web example (from the project root): 
 
 ```bash
 make eg-web
@@ -276,21 +280,36 @@ The second command runs `npm run dev` from `examples/web/`, starting the Astro d
 | `/` | Landing page with your name, photo, and social links |
 | `/cv` | Full CV built from the generated JSON files |
 
-**Before running**, open [`examples/web/src/config.ts`](examples/web/src/config.ts) and fill in your details:
-
-```ts
-export const name     = "Your Name";
-export const website  = "<your personal website>";
-export const email    = "<your email>";
-export const github   = "https://github.com";
-export const linkedin = "https://linkedin.com";
-```
-
-To use your own photo, place it at `examples/web/public/me.png` and update the `src` in [`Hero.astro`](examples/web/src/components/Hero.astro) from `/me.svg` to `/me.png`.
-
 ---
 
 # Development
+
+## Project Structure
+
+```
+cv-tools/
+├── bin/                    # CLI entry point (main.ml)
+├── lib/                    # Core parsing and translation library
+├── examples/
+│   ├── education.json      # Sample CV section files (input)
+│   ├── experience.json
+│   ├── projects.json
+│   ├── latex/              # LaTeX example
+│   │   ├── cv.cls          # Custom LaTeX document class
+│   │   ├── cv.tex          # Main LaTeX document (edit personal details here)
+│   │   └── *.tex           # ← generated output (git-ignored)
+│   └── web/                # Astro web example
+│       ├── src/
+│       │   ├── config.ts   # Personal details (edit this)
+│       │   ├── components/ # Astro components
+│       │   ├── layouts/    # Page layout
+│       │   ├── pages/      # index and cv routes
+│       │   └── cv/         # ← generated JSON output (git-ignored)
+│       └── package.json
+└── test/
+    ├── unit/               # Inline unit tests (ppx_inline_test)
+    └── integration/        # Cram integration tests
+```
 
 ## Prerequisites
 
